@@ -1,0 +1,4 @@
+Started: 2026-11-27T15:14:30+00:00
+Command: g++ -std=c++17 -O1 -g -I include -fsanitize=address,undefined -fno-omit-frame-pointer tests/test_doubly_list.cpp -o /home/asus/SpinNetworkLaboratory/bin/sanitized/test_doubly_list
+Exit code: 0
+

@@ -1,0 +1,10 @@
+{
+  "title": "Spin Network Laboratory",
+  "subtitle": "Dynamic Topological Network Simulator in C++ and SFML",
+  "members": [
+    "Dairon Steven Cabascango Erazo"
+  ],
+  "repository": "https://github.com/stevencabascango/Spin-Newtwork-of-Quantum-Gravity.git",
+  "language": "C++17",
+  "sfml_version": "2.6.x"
+}

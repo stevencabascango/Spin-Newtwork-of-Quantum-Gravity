@@ -1,0 +1,5 @@
+Started: 2026-11-27T15:14:53+00:00
+Command: /home/asus/SpinNetworkLaboratory/bin/sanitized/test_metrics
+Exit code: 0
+
+PASS: empty graph, tree, cycle, two disconnected cycles, K4, Euler identity, degree sum, reciprocal validation and invariant-preserving local refinement.

@@ -1,0 +1,5 @@
+Started: 2026-11-27T15:13:58+00:00
+Command: /home/asus/SpinNetworkLaboratory/bin/test_core
+Exit code: 0
+
+PASS: FNV, listas, 5000 vertices en hash, 1000 vertices en grafo, 5000 aristas, colisiones, rehash, borrado, copia, movimiento e invariantes.

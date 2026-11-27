@@ -1,0 +1,5 @@
+Started: 2026-11-27T15:15:02+00:00
+Command: cmake -S . -B build/verification -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/home/asus/SpinNetworkLaboratory/.deps/sfml/usr -DCMAKE_CXX_COMPILER=g++
+Exit code: None
+
+[Errno 2] No such file or directory: 'cmake'

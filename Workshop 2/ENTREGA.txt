@@ -1,0 +1,33 @@
+WORKSHOP 2: PRODUCTO FINAL
+
+Proyecto: Spin Network Laboratory
+Integrante: Dairon Steven Cabascango Erazo
+Repositorio: https://github.com/stevencabascango/Spin-Newtwork-of-Quantum-Gravity.git
+
+ENTREGA
+1. PDF para Moodle: docs/report/workshop2.pdf. Contiene título, integrante,
+   descripción, componentes implementados y enlace al repositorio.
+2. Código completo: main.cpp, include/, src/, tests/, CMakeLists.txt y
+   SpinNetworkLaboratory.cbp. El paquete ZIP permite entregar las fuentes.
+3. Presentación breve para exponer: docs/presentation/Workshop_2_Spin_Network_Laboratory.pptx.
+   Seis diapositivas con sólo el código esencial, su porqué y su para qué.
+
+EJECUCIÓN
+Linux con escritorio: ./bin/spin_network
+Compilar y probar: ./tools/build.sh
+Comprobar sin ventana: ./bin/test_history y ./bin/test_final
+Repetir verificación: python3 tools/verify.py --sanitizers
+Demo web: abrir site/dist/index.html
+Windows: compilar con Code::Blocks y SFML 2.6 MinGW compatible; ver README.md.
+Los binarios incluidos son Linux x86_64.
+
+RESULTADOS
+Aplicación C++/SFML compilada. 8/8 suites C++ y pruebas Node superadas.
+ASan/UBSan: 7/7 suites sin errores con detección de fugas desactivada.
+La detección de fugas y la prueba de ventana están bloqueadas por este entorno.
+Windows y CMake no se presentan como validados. Detalles: docs/validation.md,
+docs/verification.json y docs/verification-logs/.
+
+El Workshop 2 añade lista doble, copias profundas, historial de 100 estados,
+undo/redo, eliminación de futuro, métricas, panel y refinamiento local de aristas.
+El guion de demostración está en docs/demo.md. Workshop 1 se conserva aparte.

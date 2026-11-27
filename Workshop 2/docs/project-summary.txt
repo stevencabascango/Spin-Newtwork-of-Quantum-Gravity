@@ -1,0 +1,23 @@
+Proyecto: Spin Network Laboratory
+Subtítulo: Dynamic Topological Network Simulator in C++ and SFML
+Integrante: Dairon Steven Cabascango Erazo
+Repositorio: https://github.com/stevencabascango/Spin-Newtwork-of-Quantum-Gravity.git
+Datos de autoría y repositorio: project.json.
+
+Descripción: laboratorio docente para construir, visualizar, modificar y analizar
+grafos dinámicos con estructuras propias, integración numérica e invariantes
+combinatorios. Las fuerzas organizan el dibujo; no representan gravedad cuántica.
+
+Workshop 1, avance: lista simple, hash FNV-1a, grafo no dirigido, dibujo y eventos
+SFML, fuerzas e integración Verlet con paso fijo.
+
+Workshop 2, producto final: conserva el avance y añade lista doble, copias profundas
+del grafo, historial topológico limitado a 100 estados, undo/redo, eliminación de
+la rama futura, métricas, panel de información, selección y refinamiento de aristas.
+El refinamiento conserva componentes, ciclos y característica de Euler.
+
+Código: C++17 y SFML 2.6.x. La demo web usa JavaScript independiente del núcleo C++.
+Informe final: docs/report/workshop2.pdf. Demostración: docs/demo.md.
+Comprobaciones y límites: docs/verification.json y docs/validation.md. El estado
+de cada prueba procede de su ejecución registrada; no se deduce de la compilación
+ni de una captura web. Los binarios Linux no son ejecutables de Windows.
