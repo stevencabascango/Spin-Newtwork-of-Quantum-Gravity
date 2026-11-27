@@ -9,12 +9,11 @@ fuerzas artificiales. No simula gravedad cuántica.
 - [Workshop 2](Workshop%202/): producto final con fuentes, pruebas, recursos y documentación.
 - [Informe final PDF](Workshop%202/docs/report/workshop2.pdf).
 - [Presentación PowerPoint](Workshop%202/docs/presentation/Workshop_2_Spin_Network_Laboratory.pptx).
-- [Demo web](Workshop%202/site/dist/): abrir index.html localmente o servir esa carpeta.
+- [Abrir el simulador y descargar los materiales en la web del proyecto](https://stevencabascango.github.io/Spin-Newtwork-of-Quantum-Gravity/).
 - [Comprobaciones y límites](Workshop%202/docs/verification.json).
 
 Para compilar y repetir las pruebas, sigue el [README de Workshop 2](Workshop%202/README.md).
-GitHub contiene los fuentes y documentos. Los ejecutables y el SDK SFML se generan
-o preparan localmente y no se incluyen en esta publicación.
+La rama `main` contiene las fuentes y los documentos. La web también ofrece los paquetes de los dos workshops para descargarlos.
 
 Las ocho suites C++ y las pruebas Node constan como aprobadas en el registro de
 verificación. La ventana nativa, Windows, CMake y la detección completa de fugas
