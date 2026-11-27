@@ -1,6 +1,0 @@
-Started: 2026-11-27T15:14:16+00:00
-Command: /home/asus/SpinNetworkLaboratory/bin/sanitized/test_physics
-Exit code: 0
-
-PASS: forces, symmetry, Verlet energy, damping/mass, fixed nodes, coincident nodes, 30/60/144 FPS equivalence, catch-up and invalid parameters.
-PASS: 100 nodes / 261 edges / 7200 steps (60 simulated seconds), 3.86717 s, 0.537107 ms/step.

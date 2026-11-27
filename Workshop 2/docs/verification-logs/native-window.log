@@ -1,5 +1,0 @@
-Started: 2026-11-27T15:15:02+00:00
-Command: /home/asus/SpinNetworkLaboratory/bin/spin_network --smoke-test
-Exit code: -6
-
-Failed to open X11 display; make sure the DISPLAY environment variable is set correctly

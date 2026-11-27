@@ -1,4 +1,0 @@
-Started: 2026-11-27T15:14:53+00:00
-Command: g++ -std=c++17 -O1 -g -I include -fsanitize=address,undefined -fno-omit-frame-pointer tests/test_final.cpp -o /home/asus/SpinNetworkLaboratory/bin/sanitized/test_final
-Exit code: 0
-

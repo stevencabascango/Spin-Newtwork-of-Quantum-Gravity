@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e1d">
+  <meta name="description" content="Laboratorio de grafos de Dairon Steven Cabascango Erazo. Construye una red, examina sus ciclos y descarga los materiales de Workshop 2.">
+  <title>Spin Network Laboratory · Laboratorio de grafos</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#laboratorio">Saltar al simulador</a>
+<header class="mast">
+  <div class="frame mast-inner">
+    <a class="brand" href="#inicio" aria-label="Spin Network Laboratory, inicio"><img src="favicon.svg" width="36" height="36" alt="">Spin Network Laboratory</a>
+    <nav aria-label="Navegación principal"><a href="#laboratorio">Laboratorio</a><a href="#proyecto">Proyecto</a><a href="#materiales">Descargas</a></nav>
+  </div>
+</header>
+<main id="inicio">
+  <section class="cover frame" aria-labelledby="titulo">
+    <div class="cover-copy">
+      <h1 id="titulo">Spin Network <em>Laboratory</em></h1>
+      <p class="deck">¿Añadir un vértice crea otro ciclo? Construye una red, divide una arista y comprueba tu predicción.</p>
+      <div class="actions"><a class="cta" href="#laboratorio">Abrir el simulador</a><a class="textlink" href="#materiales">Ver materiales</a></div>
+      <p class="byline">Proyecto de <strong>Dairon Steven Cabascango Erazo</strong></p>
+    </div>
+    <figure class="specimen" aria-labelledby="specimen-title">
+      <figcaption id="specimen-title">Subdivisión de una arista</figcaption>
+      <fieldset class="comparison">
+        <legend class="sr-only">Comparar estados del grafo tetraédrico</legend>
+        <input id="graph-before" name="graph-state" type="radio"><label for="graph-before">Original</label>
+        <input id="graph-after" name="graph-state" type="radio" checked><label for="graph-after">Subdividido</label>
+        <div class="diagram before"><img src="grafo-original.webp" alt="Cuatro vértices unidos por seis aristas. La conexión entre 1 y 2 está resaltada."></div>
+        <div class="diagram after"><img src="grafo-subdividido.webp" alt="El nuevo vértice 5 divide la conexión entre 1 y 2. La red sigue conectada."></div>
+        <div class="readout before"><span><b>4</b> vértices</span><span><b>6</b> aristas</span><span><b>3</b> ciclos independientes</span></div>
+        <div class="readout after"><span><b>5</b> vértices</span><span><b>7</b> aristas</span><span><b>3</b> ciclos independientes</span></div>
+      </fieldset>
+    </figure>
+  </section>
+  <section class="lab-section" id="laboratorio" aria-labelledby="lab-title">
+    <div class="frame">
+      <div class="section-intro">
+        <div><h2 id="lab-title">Laboratorio interactivo</h2><p>Elige una red o empieza con el lienzo vacío. Los conteos se actualizan con cada edición.</p></div>
+        <button type="button" id="load-example" class="secondary">Cargar el ejemplo de la portada</button>
+      </div>
+      <details class="practice"><summary>Cómo reproducir la subdivisión</summary><p>Carga el ejemplo de la portada. La red quedará en pausa con la arista 1–2 seleccionada. Pulsa <kbd>F</kbd> con el lienzo seleccionado o usa el botón <strong>Refinar arista</strong>. Compara los conteos. Usa <strong>Deshacer</strong> y <strong>Rehacer</strong> para alternar entre los dos estados.</p></details>
+      <noscript>Activa JavaScript para editar el grafo. La comparación de la portada y las descargas funcionan sin JavaScript.</noscript>
+      <section class="workspace">
+ <aside class="controls">
+  <div class="section-heading">
+   <h3>
+    Construir la red
+   </h3>
+  </div>
+  <label for="preset">
+   Configuración inicial
+  </label>
+  <select id="preset">
+   <option value="lattice">
+    Red triangular
+   </option>
+   <option value="ring">
+    Anillo
+   </option>
+   <option value="tetra">
+    Grafo tetraédrico
+   </option>
+   <option value="separate">
+    Dos componentes
+   </option>
+   <option value="empty">
+    Lienzo vacío
+   </option>
+  </select>
+  <button class="full" id="reset">
+   Cargar configuración
+  </button>
+  <div class="divider">
+  </div>
+  <p class="label">
+   HERRAMIENTAS
+  </p>
+  <div class="tools">
+   <button class="active" data-tool="select">
+    Seleccionar
+   </button>
+   <button data-tool="add">
+    Vértice
+   </button>
+   <button data-tool="edge">
+    Conectar
+   </button>
+   <button data-tool="delete">
+    Eliminar
+   </button>
+  </div>
+  <p aria-live="polite" class="hint" id="hint">
+   Arrastra un vértice para moverlo. Haz clic para seleccionarlo.
+  </p>
+  <div class="divider">
+  </div>
+  <div class="section-heading">
+   <h3>
+    Dinámica artificial
+   </h3>
+  </div>
+  <label for="spring">
+   Rigidez del resorte
+   <output id="spring-val">
+    2.0
+   </output>
+  </label>
+  <input id="spring" max="8" min="0" step="0.1" type="range" value="2"/>
+  <label for="repulsion">
+   Repulsión
+   <output id="repulsion-val">
+    12000
+   </output>
+  </label>
+  <input id="repulsion" max="40000" min="0" step="500" type="range" value="12000"/>
+  <label for="damping">
+   Amortiguamiento
+   <output id="damping-val">
+    2.0
+   </output>
+  </label>
+  <input id="damping" max="8" min="0" step="0.1" type="range" value="2"/>
+  <button class="primary full" id="pause">
+   Ⅱ Pausar simulación
+  </button>
+  <p class="hint">
+   Paso fijo de 1/120 s · Velocity Verlet con amortiguamiento por separación de operadores.
+  </p>
+ </aside>
+ <div class="viewport">
+  <div class="canvas-toolbar">
+   <span>
+    <i class="status-dot">
+    </i>
+    <span id="run-status">
+     SIMULACIÓN ACTIVA
+    </span>
+   </span>
+   <span id="fps">
+    — FPS
+   </span>
+  </div>
+  <canvas aria-label="Red interactiva. Las herramientas permiten crear vértices, conectar y eliminar." id="network">
+   El panel de observables muestra los datos de la red.
+  </canvas>
+  <div class="canvas-bottom">
+   <span aria-live="polite" id="message" role="status">
+    Selecciona un vértice para inspeccionar sus conexiones.
+   </span>
+   <button id="fit">
+    Centrar red
+   </button>
+  </div>
+  <div class="legend">
+   <span>
+    <i>
+    </i>
+    Vértice libre
+   </span>
+   <span>
+    <i class="pin-dot">
+    </i>
+    Vértice fijo
+   </span>
+   <span>
+    j = espín de arista
+   </span>
+  </div>
+ </div>
+ <aside class="observables">
+  <div class="section-heading">
+   <h3>
+    Observables
+   </h3>
+  </div>
+  <div class="metric primary-metric">
+   <span>
+    VÉRTICES
+   </span>
+   <strong id="vertices">
+    0
+   </strong>
+   <small>
+    V
+   </small>
+  </div>
+  <div class="metric">
+   <span>
+    ARISTAS
+   </span>
+   <strong id="edges">
+    0
+   </strong>
+   <small>
+    E
+   </small>
+  </div>
+  <div class="metrics-grid">
+   <div>
+    <span>
+     COMPONENTES · β₀
+    </span>
+    <strong id="beta0">
+     0
+    </strong>
+   </div>
+   <div>
+    <span>
+     Ciclos independientes · β₁
+    </span>
+    <strong id="beta1">
+     0
+    </strong>
+   </div>
+   <div>
+    <span>
+     EULER · χ
+    </span>
+    <strong id="euler">
+     0
+    </strong>
+   </div>
+   <div>
+    <span>
+     GRADO MEDIO
+    </span>
+    <strong id="degree">
+     0
+    </strong>
+   </div>
+  </div>
+  <div class="identity" id="identity">
+   χ = β₀ − β₁ ✓
+  </div>
+  <div class="divider">
+  </div>
+  <p class="label">
+   VÉRTICE SELECCIONADO
+  </p>
+  <div class="selection" id="selection">
+   Haz clic en un nodo de la red.
+  </div>
+  <button class="full" disabled="" id="pin">
+   Fijar / liberar vértice
+  </button>
+  <button class="full" disabled="" id="refine">
+   Refinar arista [F]
+  </button>
+  <div class="divider">
+  </div>
+  <div class="section-heading">
+   <h3>
+    Historial topológico
+   </h3>
+  </div>
+  <div class="history-buttons">
+   <button aria-label="Estado anterior" id="undo">
+    Deshacer
+   </button>
+   <span id="history">
+    1 / 1
+   </span>
+   <button aria-label="Estado siguiente" id="redo">
+    Rehacer
+   </button>
+  </div>
+  <p class="hint" id="operation">
+   Red inicial
+  </p>
+  <p class="hint">
+   Hasta 100 estados. Solo se guardan cambios topológicos.
+  </p>
+ </aside>
+</section>
+
+    </div>
+  </section>
+  <section id="proyecto" class="paper">
+    <div class="frame project-grid">
+      <div class="project-copy"><h2>Del dibujo al grafo</h2>
+        <p>Este laboratorio docente permite investigar qué cambia al editar una red. En Matemática Discreta puedes contar ciclos. En Estructuras de Datos puedes seguir cómo una lista doble recupera un estado anterior.</p>
+        <p>La aplicación de escritorio usa C++17 y SFML 2.6. El simulador de esta página usa JavaScript y conserva sus ediciones en memoria durante la sesión. Las fuerzas organizan el dibujo en pantalla.</p>
+        <a class="paper-link" href="https://github.com/stevencabascango/Spin-Newtwork-of-Quantum-Gravity/tree/main/Workshop%202">Consultar el código en GitHub</a>
+      </div>
+      <div class="metric-guide">
+        <h3>Cómo leer el panel</h3>
+        <dl><div><dt>Componentes <i>β₀</i></dt><dd>Grupos de vértices conectados entre sí.</dd></div>
+        <div><dt>Ciclos independientes <i>β₁</i></dt><dd>Aristas menos vértices, más componentes.</dd></div>
+        <div><dt>Característica de Euler <i>χ</i></dt><dd>Vértices menos aristas. En el ejemplo, 4 − 6 y 5 − 7 dan el mismo valor, −2.</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="materiales" class="materials frame" aria-labelledby="materials-title">
+    <div class="materials-copy"><h2 id="materials-title">Materiales del proyecto</h2><p>Consulta el informe, prepara la exposición o descarga el proyecto completo para trabajar en tu equipo.</p></div>
+    <div class="files">
+      <a href="workshop2-report.pdf" download><span>Informe final de Workshop 2</span><small>PDF</small></a>
+      <a href="Workshop-2.pptx" download><span>Presentación técnica</span><small>PPTX</small></a>
+      <a href="Pitch-de-ventas.pptx" download><span>Pitch de ventas para docentes</span><small>PPTX</small></a>
+      <a href="Workshop-2.zip" download><span>Proyecto completo de Workshop 2</span><small>ZIP</small></a>
+      <details class="previous"><summary>Archivos de Workshop 1</summary><a href="workshop1-report.pdf" download><span>Informe del primer workshop</span><small>PDF</small></a><a href="Workshop-1.zip" download><span>Proyecto del primer workshop</span><small>ZIP</small></a></details>
+    </div>
+  </section>
+</main>
+<footer><div class="frame foot"><span>Spin Network Laboratory</span><span>Dairon Steven Cabascango Erazo</span><a href="#inicio">Volver al inicio</a></div></footer>
+<script src="app.js"></script>
+<script>
+  // Use the simulator's normal configuration and history; the example remains reversible.
+  document.getElementById('load-example').addEventListener('click', () => {
+    document.getElementById('preset').value = 'tetra';
+    document.getElementById('reset').click();
+    document.querySelector('[data-tool="select"]').click();
+    if (!paused) document.getElementById('pause').click();
+    selectedEdge = edges.find(edge => edge.a === 1 && edge.b === 2);
+    refresh();
+    message('Arista 1–2 seleccionada. Pulsa «Refinar arista» para dividirla.');
+    document.getElementById('network').focus();
+  });
+</script>
+</body>
+</html>

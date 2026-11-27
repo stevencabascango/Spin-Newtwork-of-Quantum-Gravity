@@ -1,5 +1,0 @@
-Started: 2026-11-27T15:14:33+00:00
-Command: /home/asus/SpinNetworkLaboratory/bin/sanitized/test_doubly_list
-Exit code: 0
-
-PASS: doubly linked traversal, front/back, pop head/tail, cursor, future erase, deep copy/move and iterative destruction of 100000 nodes.

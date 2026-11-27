@@ -1,5 +1,0 @@
-Started: 2026-11-27T15:14:45+00:00
-Command: /home/asus/SpinNetworkLaboratory/bin/sanitized/test_history
-Exit code: 0
-
-PASS: independent graph/adjacency copies, noexcept moves, 20 undo/redo, snapshot parameters/pinning/positions, topology-only policy, future truncation and 100-state cap.

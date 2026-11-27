@@ -1,7 +1,0 @@
-Started: 2026-11-27T15:14:33+00:00
-Command: /home/asus/SpinNetworkLaboratory/bin/sanitized/test_doubly_list
-Exit code: 1
-
-==165==LeakSanitizer has encountered a fatal error.
-==165==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
-==165==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)

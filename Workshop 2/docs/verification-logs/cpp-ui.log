@@ -1,5 +1,0 @@
-Started: 2026-11-27T15:13:59+00:00
-Command: /home/asus/SpinNetworkLaboratory/bin/test_ui
-Exit code: 0
-
-PASS: SFML HUD button dispatch: tools, pause, pin, refine, undo/redo, outside clicks and hidden panel. No display required.

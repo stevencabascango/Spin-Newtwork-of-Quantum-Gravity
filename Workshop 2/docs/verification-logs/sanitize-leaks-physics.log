@@ -1,7 +1,0 @@
-Started: 2026-11-27T15:14:12+00:00
-Command: /home/asus/SpinNetworkLaboratory/bin/sanitized/test_physics
-Exit code: 1
-
-==147==LeakSanitizer has encountered a fatal error.
-==147==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
-==147==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)

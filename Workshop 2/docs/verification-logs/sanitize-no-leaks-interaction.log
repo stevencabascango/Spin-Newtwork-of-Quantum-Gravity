@@ -1,5 +1,0 @@
-Started: 2026-11-27T15:14:29+00:00
-Command: /home/asus/SpinNetworkLaboratory/bin/sanitized/test_interaction
-Exit code: 0
-
-PASS: mouse editing, duplicates/loops, grab offset, drag release, pin/unpin, pause, edge/node deletion, position reset, presets and visual limit.
